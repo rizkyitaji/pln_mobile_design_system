@@ -45,7 +45,6 @@ abstract class AppImages {
   static const String illustrationOnBoardingLicPv1 = 'assets/images/png/illustration-on-boarding-lic-pv-1.png';
   static const String illustrationOnBoardingLicPv2 = 'assets/images/png/illustration-on-boarding-lic-pv-2.png';
   static const String illustrationOnBoardingLicPv3 = 'assets/images/png/illustration-on-boarding-lic-pv-3.png';
-  static const String illustrationOnBoardingPv = 'assets/images/png/illustration-on-boarding-pv.png';
   static const String illustrationOnBoardingSubPv1 = 'assets/images/png/illustration-on-boarding-sub-pv-1.png';
   static const String illustrationOnBoardingSubPv2 = 'assets/images/png/illustration-on-boarding-sub-pv-2.png';
   static const String illustrationOnBoardingSubPv3 = 'assets/images/png/illustration-on-boarding-sub-pv-3.png';

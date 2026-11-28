@@ -390,7 +390,6 @@ abstract class AppAssets {
   static const imageIllustrationOnBoardingLicPv1 = '$_basePath/${AppImages.illustrationOnBoardingLicPv1}';
   static const imageIllustrationOnBoardingLicPv2 = '$_basePath/${AppImages.illustrationOnBoardingLicPv2}';
   static const imageIllustrationOnBoardingLicPv3 = '$_basePath/${AppImages.illustrationOnBoardingLicPv3}';
-  static const imageIllustrationOnBoardingPv = '$_basePath/${AppImages.illustrationOnBoardingPv}';
   static const imageIllustrationOnBoardingSubPv1 = '$_basePath/${AppImages.illustrationOnBoardingSubPv1}';
   static const imageIllustrationOnBoardingSubPv2 = '$_basePath/${AppImages.illustrationOnBoardingSubPv2}';
   static const imageIllustrationOnBoardingSubPv3 = '$_basePath/${AppImages.illustrationOnBoardingSubPv3}';
