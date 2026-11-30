@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:pln_mobile_design_system/pln_mobile_design_system.dart';
 
-class AppLabeledTextFormField extends StatelessWidget {
+class AppLabeledTextFormField extends StatefulWidget {
   final TextEditingController? controller;
   final String label;
   final bool required;
@@ -92,8 +92,19 @@ class AppLabeledTextFormField extends StatelessWidget {
   });
 
   @override
+  State<AppLabeledTextFormField> createState() =>
+      _AppLabeledTextFormFieldState();
+}
+
+class _AppLabeledTextFormFieldState extends State<AppLabeledTextFormField> {
+  String? _validatorError;
+
+  @override
   Widget build(BuildContext context) {
-    final hasError = errorText != null && errorText!.isNotEmpty;
+    final hasManualError =
+        widget.errorText != null && widget.errorText!.isNotEmpty;
+    final activeError = hasManualError ? widget.errorText : _validatorError;
+    final hasError = activeError != null && activeError.isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,17 +115,17 @@ class AppLabeledTextFormField extends StatelessWidget {
             Row(
               children: [
                 AppFieldLabel(
-                  label: label,
-                  required: required,
-                  style: labelStyle,
+                  label: widget.label,
+                  required: widget.required,
+                  style: widget.labelStyle,
                 ),
-                if (suffixLabelIcon != null) ...[
+                if (widget.suffixLabelIcon != null) ...[
                   AppSpacing.w4,
-                  suffixLabelIcon ?? SizedBox(),
+                  widget.suffixLabelIcon ?? SizedBox(),
                 ],
               ],
             ),
-            suffixLabel ?? SizedBox(),
+            widget.suffixLabel ?? SizedBox(),
           ],
         ),
         AppSpacing.h8,
@@ -123,86 +134,110 @@ class AppLabeledTextFormField extends StatelessWidget {
           children: [
             Expanded(
               child: TextFormField(
-                controller: controller,
-                readOnly: readOnly,
-                enabled: enabled,
+                controller: widget.controller,
+                readOnly: widget.readOnly,
+                enabled: widget.enabled,
                 enableInteractiveSelection:
-                    enableInteractiveSelection ?? !readOnly,
-                canRequestFocus: canRequestFocus ?? !readOnly,
+                    widget.enableInteractiveSelection ?? !widget.readOnly,
+                canRequestFocus: widget.canRequestFocus ?? !widget.readOnly,
                 contextMenuBuilder:
-                    contextMenuBuilder ??
-                    (enableInteractiveSelection == false ||
-                            (readOnly && enableInteractiveSelection != true)
+                    widget.contextMenuBuilder ??
+                    (widget.enableInteractiveSelection == false ||
+                            (widget.readOnly &&
+                                widget.enableInteractiveSelection != true)
                         ? (context, editableTextState) =>
                               const SizedBox.shrink()
                         : (context, editableTextState) =>
                               AdaptiveTextSelectionToolbar.editableText(
                                 editableTextState: editableTextState,
                               )),
-                style: style,
-                maxLines: maxLines,
-                minLines: minLines,
-                initialValue: initialValue,
-                maxLength: maxLength,
-                keyboardType: keyboardType,
-                textInputAction: textInputAction,
+                style: widget.style,
+                maxLines: widget.maxLines,
+                minLines: widget.minLines,
+                initialValue: widget.initialValue,
+                maxLength: widget.maxLength,
+                keyboardType: widget.keyboardType,
+                textInputAction: widget.textInputAction,
                 textCapitalization:
-                    textCapitalization ?? TextCapitalization.none,
+                    widget.textCapitalization ?? TextCapitalization.none,
                 autovalidateMode:
-                    autovalidateMode ?? AutovalidateMode.onUserInteraction,
-                inputFormatters: inputFormatters,
-                validator: validator,
-                onTap: onTap,
-                onChanged: onChanged,
-                focusNode: focusNode,
-                onSaved: onSaved,
+                    widget.autovalidateMode ??
+                    AutovalidateMode.onUserInteraction,
+                inputFormatters: widget.inputFormatters,
+                validator:
+                    widget.validator != null
+                        ? (val) {
+                          final result = widget.validator!(val);
+                          if (_validatorError != result) {
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted && _validatorError != result) {
+                                setState(() => _validatorError = result);
+                              }
+                            });
+                          }
+                          return result;
+                        }
+                        : null,
+                onTap: widget.onTap,
+                onChanged: widget.onChanged,
+                focusNode: widget.focusNode,
+                onSaved: widget.onSaved,
                 decoration: InputDecoration(
-                  errorMaxLines: errorMaxLines ?? 3,
-                  errorStyle:
-                      errorStyle ??
-                      context.textTheme.bodyCaption.copyWith(
-                        color: AppColors.textError,
-                      ),
-                  hintText: hintText,
-                  hintStyle: hintStyle,
-                  suffixIcon: suffixIcon,
-                  prefixIcon: prefixIcon,
-                  prefixIconConstraints: prefixIconConstraints,
-                  prefix: prefixText != null ? Text(prefixText!) : null,
+                  errorMaxLines: widget.errorMaxLines ?? 3,
+                  errorStyle: const TextStyle(
+                    height: 0.01,
+                    fontSize: 0,
+                    color: Colors.transparent,
+                  ),
+                  hintText: widget.hintText,
+                  hintStyle: widget.hintStyle,
+                  suffixIcon: widget.suffixIcon,
+                  prefixIcon: widget.prefixIcon,
+                  prefixIconConstraints: widget.prefixIconConstraints,
+                  prefix:
+                      widget.prefixText != null
+                          ? Text(widget.prefixText!)
+                          : null,
                   filled: true,
-                  counterText: counterText,
-                  fillColor: fillColor,
-                  suffixIconConstraints: suffixIconConstraints,
+                  counterText: widget.counterText,
+                  fillColor: widget.fillColor,
+                  suffixIconConstraints: widget.suffixIconConstraints,
                   contentPadding: EdgeInsets.all(AppSizes.s12),
                   border:
-                      border ??
-                      OutlineInputBorder(
-                        borderRadius: AppRadius.rounded8,
-                        borderSide: BorderSide(
-                          color: hasError ? AppColors.borderError : AppColors.border,
-                        ),
-                      ),
-                  enabledBorder:
-                      border ??
-                      OutlineInputBorder(
-                        borderRadius: AppRadius.rounded8,
-                        borderSide: BorderSide(
-                          color: hasError ? AppColors.borderError : AppColors.border,
-                        ),
-                      ),
-                  focusedBorder:
-                      border ??
+                      widget.border ??
                       OutlineInputBorder(
                         borderRadius: AppRadius.rounded8,
                         borderSide: BorderSide(
                           color:
-                              hasError
+                              hasManualError
+                                  ? AppColors.borderError
+                                  : AppColors.border,
+                        ),
+                      ),
+                  enabledBorder:
+                      widget.border ??
+                      OutlineInputBorder(
+                        borderRadius: AppRadius.rounded8,
+                        borderSide: BorderSide(
+                          color:
+                              hasManualError
+                                  ? AppColors.borderError
+                                  : AppColors.border,
+                        ),
+                      ),
+                  focusedBorder:
+                      widget.border ??
+                      OutlineInputBorder(
+                        borderRadius: AppRadius.rounded8,
+                        borderSide: BorderSide(
+                          color:
+                              hasManualError
                                   ? AppColors.borderError
                                   : AppColors.borderPrimary,
                         ),
                       ),
                   errorBorder:
-                      border ??
+                      widget.border ??
                       OutlineInputBorder(
                         borderRadius: AppRadius.rounded8,
                         borderSide: const BorderSide(
@@ -210,7 +245,7 @@ class AppLabeledTextFormField extends StatelessWidget {
                         ),
                       ),
                   focusedErrorBorder:
-                      border ??
+                      widget.border ??
                       OutlineInputBorder(
                         borderRadius: AppRadius.rounded8,
                         borderSide: const BorderSide(
@@ -220,25 +255,33 @@ class AppLabeledTextFormField extends StatelessWidget {
                 ),
               ),
             ),
-            ...(actionWidget != null
-                ? [SizedBox(width: actionWidgetSpace), actionWidget!]
+            ...(widget.actionWidget != null
+                ? [
+                  SizedBox(width: widget.actionWidgetSpace),
+                  widget.actionWidget!,
+                ]
                 : []),
           ],
         ),
         if (hasError) ...[
           AppSpacing.h4,
           Text(
-            errorText!,
-            style: errorStyle ??
+            activeError,
+            maxLines: widget.errorMaxLines ?? 3,
+            overflow: TextOverflow.ellipsis,
+            style:
+                widget.errorStyle ??
                 context.textTheme.bodyCaption.copyWith(
                   color: AppColors.textError,
                 ),
           ),
-        ] else if (helperText != null && helperText!.isNotEmpty) ...[
+        ] else if (widget.helperText != null &&
+            widget.helperText!.isNotEmpty) ...[
           AppSpacing.h4,
           Text(
-            helperText!,
-            style: helperStyle ??
+            widget.helperText!,
+            style:
+                widget.helperStyle ??
                 context.textTheme.bodyCaption.copyWith(
                   color: AppColors.textInfo,
                 ),
