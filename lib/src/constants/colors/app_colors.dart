@@ -217,7 +217,6 @@ abstract class AppColors {
   static const Color backgroundSecondaryDark = AppPalette.sky950;
   static const Color backgroundSnackbar = AppPalette.slate700;
   static const Color backgroundIndicator = AppPalette.sky1050;
-  static const Color backgroundIcon = AppPalette.blue50;
 
   // --- SHIMMER DEFAULT ---
   static const Color shimmerBase = AppPalette.slate200;
@@ -231,14 +230,25 @@ abstract class AppColors {
     alpha: 0.5,
   );
 
-  // --- DISCOUNT ---
-  static const Color discount = AppPalette.orange50;
-  static const Color textDiscount = AppPalette.orange600;
-  static const Color iconDiscount = AppPalette.orange500;
+  // --------------------------------------------- ACCENT COLORS ---------------------------------------------
 
-  // --- RATING ---
-  static const Color rated = AppPalette.yellow500;
-  static const Color unrated = AppPalette.slate300;
+  // --- ACCENT BLUE ---
+  static const Color accentBlue = AppPalette.blue600;
+  static const Color accentBlueSubtle = AppPalette.blue50;
+
+  // --- ACCENT ORANGE ---
+  static const Color accentOrange = AppPalette.orange500;
+  static const Color accentOrangeSubtle = AppPalette.orange50;
+  static const Color accentOrangePressed = AppPalette.orange600;
+
+  // --- ACCENT YELLOW ---
+  static const Color accentYellow = AppPalette.yellow500;
+
+  // --- ACCENT SLATE ---
+  static const Color accentSlate = AppPalette.slate300;
+
+  // --- ACCENT LEMON ---
+  static const Color accentLemon = AppPalette.lemon200;
 
   // --------------------------------------------- GRADIENT COLORS ---------------------------------------------
 
@@ -260,6 +270,4 @@ abstract class AppColors {
     ],
     stops: [0.0, 0.45, 0.75, 0.85, 1.0],
   );
-
-  static const Color iconDefaultLemon = AppPalette.lemon200;
 }

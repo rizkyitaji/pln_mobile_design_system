@@ -41,7 +41,7 @@ class AppMenuCard extends StatelessWidget {
                 width: width ?? AppSizes.s56,
                 height: height ?? AppSizes.s56,
                 decoration: BoxDecoration(
-                  color: color ?? AppColors.backgroundIcon,
+                  color: color ?? AppColors.accentBlueSubtle,
                   borderRadius: AppRadius.rounded12,
                 ),
                 alignment: Alignment.center,
